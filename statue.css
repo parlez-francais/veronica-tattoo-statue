@@ -3123,3 +3123,8 @@ body.route-statue .st-footer-contact a[href^="mailto:"] {
 .st-hero-stage:hover .logo-glow{opacity:0!important}
 .st-hero-stage.glow-on .logo-glow{opacity:1!important}
 .logo-hit{position:absolute;left:24%;top:4%;width:52%;height:38%;z-index:6;cursor:pointer;background:transparent}
+
+/* v5 glow contained to logo, no artifact below */
+.st-hero-stage{overflow:hidden!important}
+.logo-glow{height:46%!important;top:0!important;clip-path:inset(0 20% 0 20%)!important;background-size:100% auto!important;background-position:center top!important}
+.logo-hit{height:34%!important}
