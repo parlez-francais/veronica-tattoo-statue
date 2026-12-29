@@ -1,0 +1,1 @@
+(()=>{const s=document.querySelector('.st-hero-stage');if(!s)return;['left','right'].forEach(c=>{const d=document.createElement('div');d.className='black-tear '+c;d.setAttribute('aria-hidden','true');s.appendChild(d)});const u=()=>{const p=Math.min(1,Math.max(0,window.scrollY/420));s.style.setProperty('--tear',p.toFixed(3))};addEventListener('scroll',u,{passive:true});u()})();
