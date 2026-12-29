@@ -3117,3 +3117,9 @@ body.route-statue .st-footer-contact a[href^="mailto:"] {
 .st-footer:before,.st-footer:after,footer:before,footer:after{background-image:none!important;width:74px!important;height:100%!important;top:0!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:repeating-linear-gradient(115deg,transparent 0 18px,#2b2b2b 19px 21px,transparent 22px 38px),repeating-linear-gradient(65deg,transparent 0 24px,#1d1d1d 25px 27px,transparent 28px 46px)!important;opacity:.9}
 .st-footer:before,footer:before{left:0!important;clip-path:polygon(0 0,100% 8%,35% 22%,90% 38%,25% 55%,85% 72%,30% 88%,100% 100%,0 100%)}
 .st-footer:after,footer:after{right:0!important;transform:scaleX(-1)!important;clip-path:polygon(0 0,100% 8%,35% 22%,90% 38%,25% 55%,85% 72%,30% 88%,100% 100%,0 100%)}
+
+/* glow fix: full VERONICA+TATTOO text, ONLY logo hover/touch */
+.logo-glow{clip-path:inset(3% 22% 58% 22%)!important;opacity:0!important}
+.st-hero-stage:hover .logo-glow{opacity:0!important}
+.st-hero-stage.glow-on .logo-glow{opacity:1!important}
+.logo-hit{position:absolute;left:24%;top:4%;width:52%;height:38%;z-index:6;cursor:pointer;background:transparent}
