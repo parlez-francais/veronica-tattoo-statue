@@ -1,4 +1,4 @@
-name: Build veronica-combined-v1
+name: Build veronica-combined-v2
 on:
   push:
     paths: ['.github/workflows/extract.yml']
@@ -13,17 +13,17 @@ jobs:
       - run: |
           grep -q 'statue-frames' app.js
           grep -q 'statue-frames' statue.css
-          grep -q 'frames1' index.html
+          grep -q 'combined2' index.html
           ls images/media-generation-photorealistic-edit-exact-stat-0-d0ad17d6-bc45-4a3a-8126-5ea269285d5a.webp images/media-generation-photorealistic-edit-exact-stat-0-a9226b37-b95c-41ff-bff1-cf4a207fb637.webp images/media-generation-photorealistic-edit-exact-stat-0-6dbf14e3-d0d8-47cc-9e08-4757b1e8f602.webp images/media-generation-edit-exact-image-keep-realisti-0-3a28c391-3bf6-473f-9f17-0255eb6970ac.webp images/statue.jpg
-          rm -f veronica-combined-v1.zip
-          zip -r veronica-combined-v1.zip . -x '.git/*' '.github/*' '*.zip' 'images/t8.jpg' 'images/t11.jpg' 'images/t12.jpg'
-          ls -l veronica-combined-v1.zip; sha256sum veronica-combined-v1.zip
-          unzip -p veronica-combined-v1.zip app.js | grep -o 'statue-frames' | head -1
-          unzip -l veronica-combined-v1.zip | grep -E 'media-generation|statue.jpg'
-          ! unzip -l veronica-combined-v1.zip | grep -E 'images/t(8|11|12).jpg'
+          rm -f veronica-combined-v2.zip
+          zip -r veronica-combined-v2.zip . -x '.git/*' '.github/*' '*.zip' 'images/t8.jpg' 'images/t11.jpg' 'images/t12.jpg'
+          ls -l veronica-combined-v2.zip; sha256sum veronica-combined-v2.zip
+          unzip -p veronica-combined-v2.zip app.js | grep -o 'statue-frames' | head -1
+          unzip -l veronica-combined-v2.zip | grep -E 'media-generation|statue.jpg'
+          ! unzip -l veronica-combined-v2.zip | grep -E 'images/t(8|11|12).jpg'
       - run: |
           git config user.name 'parlez-francais'
           git config user.email 'parlez-francais@users.noreply.github.com'
-          git add veronica-combined-v1.zip
-          git diff --cached --quiet || git commit -m 'Build veronica-combined-v1 zip for Cloudflare direct upload'
+          git add veronica-combined-v2.zip
+          git diff --cached --quiet || git commit -m 'Build veronica-combined-v2 zip for Cloudflare direct upload'
           git push
