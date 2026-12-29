@@ -1,30 +1,328 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="Veronica Tattoo">
-    <title>Veronica Tattoo</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111111'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23f3e9d2'%3EV%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Jost:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Metal+Mania&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600;700&family=Pirata+One&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Special+Elite&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/base.css">
-    <link rel="stylesheet" href="/themes.css">
-    <link rel="stylesheet" href="/admin.css">
-    <link rel="stylesheet" href="/statue.css?v=combined6">
-    <script src="/copy.js" defer></script>
-    <script src="/app.js?v=combined6" defer></script>
-  </head>
-  <body>
-    <div id="app"></div>
-    <noscript>
-      <div style="padding:2rem;font-family:Georgia,serif">
-        <h1>Veronica Tattoo</h1>
-        <p>Vazha Pshavela VI kvartali, house 2, Tbilisi.</p>
-        <p>Open 24/7 · 514110044 · Shakarishviliveronica09@gmail.com</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veronica Tattoo — Blackwork &amp; Fine-Line Tattoo Studio</title>
+  <meta name="description" content="Veronica Tattoo is a private studio for custom blackwork, ornamental and bio-organic tattoos. See selected work and book a session.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#work">Skip to the work</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Veronica Tattoo — home">
+        <span class="brand__name">Veronica</span>
+        <span class="brand__sub">Tattoo</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#studio">Studio</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--small site-header__cta" href="#booking">Book Now <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Veronica Tattoo">
+      <h1 class="visually-hidden">Veronica Tattoo — custom blackwork, ornamental and bio-organic tattoos</h1>
+
+      <!-- Desktop / tablet: the exact style banner (statue left, VERONICA lettering, TATTOO) -->
+      <div class="hero__banner">
+        <img src="assets/hero-banner.jpg" width="1275" height="412" fetchpriority="high"
+             alt="Dark classical statue with thorny linework on the left, the thorny VERONICA lettering in the centre and TATTOO underneath">
       </div>
-    </noscript>
-  </body>
+
+      <!-- Mobile: statue background with the exact VERONICA lettering crop on top -->
+      <div class="hero__mobile" aria-hidden="true">
+        <div class="hero__mobile-bg">
+          <img src="assets/statue.jpg" width="600" height="540" alt="">
+        </div>
+        <img class="hero__mobile-logo" src="assets/logo-veronica.png" width="835" height="377" alt="">
+        <img class="hero__mobile-divider" src="assets/divider.png" width="1250" height="132" alt="">
+      </div>
+
+      <div class="hero__actions">
+        <a class="btn btn--hero" href="#booking">Book Now <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <p class="hero__note">Private studio · Custom blackwork, fine line and ornamental tattoos</p>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Custom blackwork</span><i>✦</i>
+        <span>Ornamental fine line</span><i>✦</i>
+        <span>Bio-organic designs</span><i>✦</i>
+        <span>One to one sessions</span><i>✦</i>
+        <span>Original art only</span><i>✦</i>
+        <span>Custom blackwork</span><i>✦</i>
+        <span>Ornamental fine line</span><i>✦</i>
+        <span>Bio-organic designs</span><i>✦</i>
+        <span>One to one sessions</span><i>✦</i>
+        <span>Original art only</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Portfolio</p>
+          <h2 class="section__title">Selected Work</h2>
+          <p class="section__lead">Original pieces from the chair. Blackwork, ornamental and abstract designs, each one drawn for the person who wears it.</p>
+        </header>
+
+        <ul class="gallery" role="list">
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 1 of 8: Bio-organic, chest">
+              <img src="assets/work/t1.jpg" width="1273" height="1732" loading="lazy" alt="Spiked bio-organic blackwork piece across a bare chest">
+              <span class="gallery__meta"><span class="gallery__num">01</span><span class="gallery__cap">Bio-organic · Chest</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 2 of 8: Blackwork, full chest">
+              <img src="assets/work/t2.jpg" width="1320" height="1844" loading="lazy" alt="Large spiked blackwork piece centred on the chest with other tattoos on the belly and arm">
+              <span class="gallery__meta"><span class="gallery__num">02</span><span class="gallery__cap">Blackwork · Full chest</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 3 of 8: Tribal blackwork, back of head">
+              <img src="assets/work/t3.jpg" width="1282" height="1562" loading="lazy" alt="Bold black tribal gothic design covering the back of a shaved head">
+              <span class="gallery__meta"><span class="gallery__num">03</span><span class="gallery__cap">Tribal blackwork · Back of head</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 4 of 8: Ornamental fine line, sternum">
+              <img src="assets/work/t4.jpg" width="1260" height="1738" loading="lazy" alt="Symmetrical ornamental fine-line design in the centre of the chest and upper belly">
+              <span class="gallery__meta"><span class="gallery__num">04</span><span class="gallery__cap">Ornamental fine line · Sternum</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 5 of 8: Blackwork, chest and shoulder">
+              <img src="assets/work/t5.jpg" width="1320" height="1763" loading="lazy" alt="Spiked blackwork piece on one side of the chest with dark linework across the shoulder">
+              <span class="gallery__meta"><span class="gallery__num">05</span><span class="gallery__cap">Blackwork · Chest &amp; shoulder</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 6 of 8: Abstract script, ribs">
+              <img src="assets/work/t6.jpg" width="1320" height="1839" loading="lazy" alt="Dark abstract blackwork piece running from the ribs to the hip">
+              <span class="gallery__meta"><span class="gallery__num">06</span><span class="gallery__cap">Abstract script · Ribs</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 7 of 8: Barbed linework, hip">
+              <img src="assets/work/t7.jpg" width="1320" height="1713" loading="lazy" alt="Abstract barbed linework winding down the side of a torso from chest to waist">
+              <span class="gallery__meta"><span class="gallery__num">07</span><span class="gallery__cap">Barbed linework · Hip</span></span>
+            </button>
+          </li>
+          <li class="gallery__item reveal">
+            <button class="gallery__btn" type="button" aria-label="Open image 8 of 8: Abstract blackwork, upper arm">
+              <img src="assets/work/t8.jpg" width="1320" height="1752" loading="lazy" alt="Bold abstract black ink piece on an upper arm">
+              <span class="gallery__meta"><span class="gallery__num">08</span><span class="gallery__cap">Abstract blackwork · Upper arm</span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="section studio" id="studio">
+      <div class="wrap studio__grid">
+        <div class="studio__copy reveal">
+          <p class="eyebrow">The Studio</p>
+          <h2 class="section__title">Ink with intent</h2>
+          <p>Veronica is a private tattoo studio for dark, sculptural work. Every piece starts with your idea and ends as a one-off design built for the shape of your body.</p>
+          <p>Sessions are one to one in a quiet, clean space. Single-use needles, sterile ink caps and honest advice on what will age well on your skin.</p>
+          <a class="btn btn--ghost" href="#booking">Start a booking <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <ul class="styles reveal" role="list">
+          <li>
+            <span class="styles__num">01</span>
+            <div>
+              <h3>Blackwork</h3>
+              <p>Bold black masses, sharp spikes and high contrast.</p>
+            </div>
+          </li>
+          <li>
+            <span class="styles__num">02</span>
+            <div>
+              <h3>Ornamental</h3>
+              <p>Symmetry, fine lines and gothic ornaments.</p>
+            </div>
+          </li>
+          <li>
+            <span class="styles__num">03</span>
+            <div>
+              <h3>Bio-organic</h3>
+              <p>Skeletal, creature-like and textured custom pieces.</p>
+            </div>
+          </li>
+          <li>
+            <span class="styles__num">04</span>
+            <div>
+              <h3>Fine line</h3>
+              <p>Light, detailed linework for subtle placements.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="section booking" id="booking">
+      <div class="wrap booking__grid">
+        <div class="booking__intro reveal">
+          <p class="eyebrow">Booking</p>
+          <h2 class="section__title">Book a session</h2>
+          <p>Tell me about your idea. I answer every request within 2 working days with a price estimate and the next open dates.</p>
+
+          <ol class="steps">
+            <li>
+              <span class="steps__num">01</span>
+              <div>
+                <h3>Send your idea</h3>
+                <p>Share the placement, size, references and the dates you prefer.</p>
+              </div>
+            </li>
+            <li>
+              <span class="steps__num">02</span>
+              <div>
+                <h3>Design and quote</h3>
+                <p>We agree on the drawing, the price and the session length.</p>
+              </div>
+            </li>
+            <li>
+              <span class="steps__num">03</span>
+              <div>
+                <h3>Deposit and date</h3>
+                <p>A small deposit locks your date. The design stays yours.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="booking__contact">
+            <p class="booking__contact-label">Prefer to write direct?</p>
+            <a href="mailto:hello@veronicatattoo.com">hello@veronicatattoo.com</a>
+            <a href="https://instagram.com/veronica.tattoo" target="_blank" rel="noopener">@veronica.tattoo</a>
+          </div>
+        </div>
+
+        <form class="booking__form reveal" id="bookingForm" novalidate>
+          <div class="field">
+            <label for="bf-name">Name <span aria-hidden="true">*</span></label>
+            <input id="bf-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bf-email">Email <span aria-hidden="true">*</span></label>
+              <input id="bf-email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="bf-phone">Phone or Instagram</label>
+              <input id="bf-phone" name="phone" type="text" autocomplete="tel" placeholder="@handle or number">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bf-style">Style <span aria-hidden="true">*</span></label>
+              <select id="bf-style" name="style" required>
+                <option value="" disabled selected>Choose a style</option>
+                <option>Blackwork</option>
+                <option>Ornamental</option>
+                <option>Bio-organic</option>
+                <option>Fine line</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bf-place">Placement <span aria-hidden="true">*</span></label>
+              <input id="bf-place" name="placement" type="text" required placeholder="e.g. sternum, ribs, upper arm">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bf-size">Approximate size</label>
+              <input id="bf-size" name="size" type="text" placeholder="e.g. 15 cm tall">
+            </div>
+            <div class="field">
+              <label for="bf-date">Preferred date</label>
+              <input id="bf-date" name="date" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bf-budget">Budget</label>
+            <select id="bf-budget" name="budget">
+              <option value="" disabled selected>Choose a range</option>
+              <option>Under 200</option>
+              <option>200 – 500</option>
+              <option>500 – 1000</option>
+              <option>1000 +</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bf-idea">Your idea <span aria-hidden="true">*</span></label>
+            <textarea id="bf-idea" name="idea" rows="4" required placeholder="Describe the piece, the mood, and any references you have."></textarea>
+          </div>
+
+          <div class="field field--check">
+            <input id="bf-agree" name="agree" type="checkbox" required>
+            <label for="bf-agree">I am 18 or older and I understand that a deposit is needed to lock a date.</label>
+          </div>
+
+          <button class="btn btn--submit" type="submit">Send Booking Request <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <p class="booking__status" id="bookingStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap site-footer__inner">
+      <a class="brand brand--footer" href="#top" aria-label="Veronica Tattoo — back to top">
+        <span class="brand__name">Veronica</span>
+        <span class="brand__sub">Tattoo</span>
+      </a>
+      <p class="site-footer__note">Private studio · Tuesday to Saturday · By appointment only</p>
+      <div class="site-footer__links">
+        <a href="mailto:hello@veronicatattoo.com">Email</a>
+        <a href="https://instagram.com/veronica.tattoo" target="_blank" rel="noopener">Instagram</a>
+        <a href="#booking">Book Now</a>
+      </div>
+      <p class="site-footer__copy">© <span id="year">2026</span> Veronica Tattoo. All designs are original.</p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Work gallery viewer" hidden>
+    <div class="lightbox__backdrop" data-close></div>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox__cap">
+        <span id="lightboxCap"></span>
+        <span id="lightboxCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-prev aria-label="Previous image">←</button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-next aria-label="Next image">→</button>
+    <button class="lightbox__close" type="button" data-close aria-label="Close viewer">✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
