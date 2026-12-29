@@ -303,6 +303,23 @@ p { margin: 0; }
   width: 100%;
   height: auto;
 }
+.hero__banner .hero__glow {
+  position: absolute;
+  left: 34.51%;
+  top: 0;
+  width: 65.49%;
+  height: auto;
+  mix-blend-mode: lighten;
+  opacity: 0;
+  filter: brightness(1.9) drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(255,255,255,.35));
+  transition: opacity 1.4s ease;
+  pointer-events: none;
+}
+.hero__banner:hover .hero__glow { opacity: 1; }
+.hero__mobile-logo { transition: filter 1.4s ease; }
+.hero__mobile-logo:hover, .hero__mobile-logo:active {
+  filter: brightness(1.9) drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(255,255,255,.35));
+}
 
 .hero__mobile { display: none; }
 
