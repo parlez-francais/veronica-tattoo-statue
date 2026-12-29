@@ -1,4 +1,4 @@
-name: Build veronica-tears-v2
+name: Build veronica-tears-v3 no arm pictures
 on:
   push:
     paths: ['.github/workflows/extract.yml']
@@ -11,13 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          grep -rn 't11\|t12' index.html app.js copy.js statue.js || true
+          sed -i '/t11\.jpg/d; /t12\.jpg/d' index.html
+          grep -c 't10\.jpg' index.html; grep -c 't13\.jpg' index.html; ! grep -q 't11\.jpg\|t12\.jpg' index.html
           grep -o 'z-index:60' statue.css
-          rm -f veronica-tears-v2.zip veronica-tattoo-statue-deploy.zip
-          zip -r veronica-tears-v2.zip . -x '.git/*' '.github/*' '*.zip'
-          ls -l veronica-tears-v2.zip; sha256sum veronica-tears-v2.zip; unzip -p veronica-tears-v2.zip statue.css | grep -o 'z-index:60'
+          rm -f veronica-tears-v3.zip
+          zip -r veronica-tears-v3.zip . -x '.git/*' '.github/*' '*.zip' 'images/t11.jpg' 'images/t12.jpg'
+          ls -l veronica-tears-v3.zip; sha256sum veronica-tears-v3.zip; unzip -p veronica-tears-v3.zip statue.css | grep -o 'z-index:60'; unzip -l veronica-tears-v3.zip | grep -E 't10|t13'; ! unzip -l veronica-tears-v3.zip | grep -E 't11|t12'
       - run: |
           git config user.name 'parlez-francais'
           git config user.email 'parlez-francais@users.noreply.github.com'
-          git add veronica-tears-v2.zip
-          git diff --cached --quiet || git commit -m 'veronica-tears-v2.zip with z-index60 tears'
+          git add index.html veronica-tears-v3.zip
+          git diff --cached --quiet || git commit -m 'Remove t11 t12 arm pictures, tears v3 zip'
           git push
