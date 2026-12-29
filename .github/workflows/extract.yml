@@ -1,24 +1,23 @@
-name: Extract exact site and add scroll black tears
+name: Build veronica-tears-v2
 on:
   push:
-    paths: ['.github/workflows/extract.yml', 'statue.css', 'statue.js', 'index.html']
+    paths: ['.github/workflows/extract.yml']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  extract:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild deploy zip from exact files
-        run: |
-          rm -f veronica-tattoo-statue-deploy.zip
-          zip -r veronica-tattoo-statue-deploy.zip . -x '.git/*' '.github/*' 'browser-download-*.zip' 'veronica-tattoo-statue-deploy.zip'
-          unzip -l veronica-tattoo-statue-deploy.zip | tail -5
-      - name: Commit deploy zip
-        run: |
+      - run: |
+          grep -o 'z-index:60' statue.css
+          rm -f veronica-tears-v2.zip veronica-tattoo-statue-deploy.zip
+          zip -r veronica-tears-v2.zip . -x '.git/*' '.github/*' '*.zip'
+          ls -l veronica-tears-v2.zip; sha256sum veronica-tears-v2.zip; unzip -p veronica-tears-v2.zip statue.css | grep -o 'z-index:60'
+      - run: |
           git config user.name 'parlez-francais'
           git config user.email 'parlez-francais@users.noreply.github.com'
-          git add veronica-tattoo-statue-deploy.zip
-          git diff --cached --quiet || git commit -m 'Rebuild deploy zip with scroll black tears'
+          git add veronica-tears-v2.zip
+          git diff --cached --quiet || git commit -m 'veronica-tears-v2.zip with z-index60 tears'
           git push
