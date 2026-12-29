@@ -1646,3 +1646,6 @@
 
 /* glow ONLY logo hover/touch */
 (()=>{const build=()=>{const h=document.querySelector('.st-hero-stage');if(!h||h.querySelector('.logo-hit'))return;const d=document.createElement('div');d.className='logo-hit';d.setAttribute('aria-label','VERONICA logo');const on=()=>h.classList.add('glow-on'),off=()=>h.classList.remove('glow-on');d.addEventListener('mouseenter',on);d.addEventListener('mouseleave',off);d.addEventListener('touchstart',on,{passive:true});d.addEventListener('touchend',()=>setTimeout(off,900),{passive:true});h.appendChild(d)};new MutationObserver(build).observe(document.body,{childList:true,subtree:true});build()})();
+
+/* v5 bleed completes while face visible, reverse */
+(()=>{let tick=false;const upd=()=>{tick=false;const imgs=document.querySelectorAll('.single-statue img');if(!imgs.length)return;const p=Math.min(4,Math.max(0,scrollY/190*4));const a=Math.min(3,Math.floor(p)),f=p-a;imgs.forEach((im,i)=>{im.style.opacity=i===a?'1':(i===a+1?String(f):'0')});if(p>=4)imgs[4].style.opacity='1'};addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true})})();
