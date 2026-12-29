@@ -3128,3 +3128,7 @@ body.route-statue .st-footer-contact a[href^="mailto:"] {
 .st-hero-stage{overflow:hidden!important}
 .logo-glow{height:46%!important;top:0!important;clip-path:inset(0 20% 0 20%)!important;background-size:100% auto!important;background-position:center top!important}
 .logo-hit{height:34%!important}
+
+/* v6 statue aligned to hero statue, feathered edges, no black box/ghost */
+.single-statue{left:4.5%!important;top:5%!important;width:29%!important;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 70%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 13%,#000 66%,transparent 97%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 70%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 13%,#000 66%,transparent 97%)!important;mask-composite:intersect!important}
+.st-footer:before,.st-footer:after,footer:before,footer:after{width:110px!important;opacity:1!important;background:repeating-linear-gradient(115deg,transparent 0 14px,#4a4238 15px 17px,transparent 18px 32px),repeating-linear-gradient(62deg,transparent 0 18px,#332e28 19px 21px,transparent 22px 40px)!important}
