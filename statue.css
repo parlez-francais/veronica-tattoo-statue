@@ -3078,3 +3078,10 @@ body.route-statue .st-footer-contact a[href^="mailto:"] {
 .black-tear{width:9px;height:26%;z-index:60;mix-blend-mode:normal;filter:blur(.4px);box-shadow:0 0 6px rgba(0,0,0,.9)}
 .black-tear.left{left:15.6%;top:28%}
 .black-tear.right{left:18.7%;top:25.6%;height:22%}
+
+/* approved realistic frame sequence clean eyes cheek jaw neck */
+.black-tear{display:none!important}
+.statue-frames{position:absolute;left:2.4%;top:15%;width:30%;aspect-ratio:490/438;pointer-events:none;z-index:2;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 38% 46%,#000 58%,transparent 82%);mask-image:radial-gradient(ellipse 72% 78% at 38% 46%,#000 58%,transparent 82%)}
+.statue-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.statue-frames img:first-child{opacity:1}
+.statue-frames-m{left:0;top:0;width:100%;height:100%;aspect-ratio:auto}
