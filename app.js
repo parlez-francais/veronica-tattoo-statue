@@ -1625,3 +1625,5 @@
 
   boot();
 })();
+/* black-tear-v4: scroll bleeding + remove 3 arm pictures t8 t11 t12 */
+(()=>{const hide=()=>{document.querySelectorAll('img').forEach(i=>{if(/images\/t(8|11|12)\.jpg/.test(i.getAttribute('src')||'')){const b=i.closest('button')||i.parentElement;if(b)b.remove()}})};const tears=()=>{const s=document.querySelector('.st-hero-stage');if(s&&!s.querySelector('.black-tear')){['left','right'].forEach(c=>{const d=document.createElement('div');d.className='black-tear '+c;s.appendChild(d)})}if(s){const p=Math.min(1,Math.max(0,window.scrollY/300));s.style.setProperty('--tear',p.toFixed(3))}};addEventListener('scroll',tears,{passive:true});setInterval(()=>{hide();tears()},250);hide();tears()})();
