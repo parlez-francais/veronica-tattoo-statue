@@ -3099,3 +3099,12 @@ body.route-statue .st-footer-contact a[href^="mailto:"] {
 .st-hero-stage:hover .st-stage-bg{filter:brightness(1.18) contrast(1.05) drop-shadow(0 0 22px rgba(255,225,180,.65))}
 .st-hero-stage:hover .logo-glow{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
 .admin-gal-bar{display:flex;justify-content:flex-end;margin:12px 0}.admin-add{background:#7a1010;color:#fff;border:1px solid #c33;padding:12px 22px;letter-spacing:.15em;cursor:pointer}.admin-del{position:absolute;top:8px;right:8px;z-index:5;background:rgba(120,0,0,.92);color:#fff;border:1px solid #f66;width:36px;height:36px;font-size:19px;cursor:pointer}.admin-rep{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(0,0,0,.82);color:#e8e0d0;border:1px solid #888;padding:6px 10px;letter-spacing:.1em;cursor:pointer}
+
+/* v2 correct selectors + VERONICA letters only glow, no background bloom */
+.gallery-grid.st-gallery{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+.gallery-grid.st-gallery .gallery-item{position:relative!important;width:100%!important}
+@media(max-width:900px){.gallery-grid.st-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.st-hero-stage:hover .st-stage-bg{filter:none!important}
+.logo-glow{left:0!important;top:0!important;width:100%!important;max-width:none!important;height:100%!important;transform:none!important;background:url('/images/hero-ref.jpg') center/cover no-repeat!important;clip-path:inset(6% 29% 68% 29%);mix-blend-mode:screen;filter:brightness(1.9) contrast(1.6) drop-shadow(0 0 6px rgba(255,240,210,.95)) drop-shadow(0 0 18px rgba(255,220,170,.75));opacity:0;transition:opacity 1.4s cubic-bezier(.22,1,.36,1)!important;pointer-events:none;z-index:5}
+.st-hero-stage:hover .logo-glow{opacity:1;transform:none!important}
+.admin-del,.admin-rep{cursor:pointer}
