@@ -309,7 +309,7 @@ p { margin: 0; }
   top: 0;
   width: 65.49%;
   height: auto;
-  opacity: 0;
+  opacity: var(--glow,1);
   filter: brightness(1.9) drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(255,255,255,.35));
   transition: opacity 1.4s ease;
   pointer-events: none;
@@ -1017,3 +1017,8 @@ p { margin: 0; }
   .js .reveal { opacity: 1; transform: none; }
   .ticker__track { animation: none; }
 }
+
+.hero__mobile-logo{opacity:.82}
+.hero__mobile-glow{position:absolute;z-index:2;top:1.25rem;left:50%;transform:translateX(-50%);width:min(100%,620px);height:auto;opacity:var(--glow,1);filter:brightness(1.9) drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(255,255,255,.35));transition:opacity .25s linear;pointer-events:none}
+
+#songBtn{background:none;color:#fff;border:1px solid #666;width:34px;height:34px;border-radius:50%;cursor:pointer}

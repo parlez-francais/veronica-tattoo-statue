@@ -173,3 +173,10 @@
     });
   }
 })();
+
+const setGlow=()=>{const g=Math.max(0,1-window.scrollY/320);document.documentElement.style.setProperty('--glow',g)};
+addEventListener('scroll',setGlow,{passive:true});setGlow();
+
+const sb=document.getElementById('songBtn'),so=document.getElementById('song');sb.onclick=()=>{if(so.paused){so.volume=0;so.play();sb.textContent='❚❚';let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);so.volume=v;if(v>=1)clearInterval(f)},100)}else{so.pause();sb.textContent='♪'}};so.ontimeupdate=()=>{if(so.duration&&so.duration-so.currentTime<2)so.volume=Math.max(0,(so.duration-so.currentTime)/2)};
+
+document.addEventListener('click',e=>{if(e.target!==sb&&so.paused&&!so.dataset.off){so.volume=0;so.play();sb.textContent='❚❚';let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);so.volume=v;if(v>=1)clearInterval(f)},100)}},{once:true});sb.addEventListener('click',()=>{so.dataset.off=so.paused?'':'1'});
