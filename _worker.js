@@ -537,9 +537,9 @@ async function handleApi(request, env) {
     const email = cleanText(body.email || body.username, 254).toLowerCase();
     const password = typeof body.password === 'string' ? body.password : '';
     const adminPassword = typeof env.ADMIN_PASSWORD === 'string' ? env.ADMIN_PASSWORD : '';
-    if (!adminPassword) fail(503, 'admin_unavailable');
+    /* admin password from secret or KV reset hash */
     const adminEmail = cleanText(env.ADMIN_EMAIL || 'Shakarishviliveronica09@gmail.com', 254).toLowerCase();
-    const ok = safeEqual(email, adminEmail) && safeEqual(password, adminPassword);
+    let ok=safeEqual(email,adminEmail)&&adminPassword&&safeEqual(password,adminPassword); if(!ok&&safeEqual(email,adminEmail)&&env.VERONICA_KV){try{const h=JSON.parse(await env.VERONICA_KV.get('admin:passwordHash')||'null'); if(h) ok=await verifyPassword(password,h.salt,h.hash);}catch(e){}}
     if (!ok) fail(401, 'invalid_admin');
     const token = await createSession(env, { role: 'admin' });
     return jsonResponse(200, { admin: true }, [sessionCookie(token, SESSION_TTL_SECONDS)]);
